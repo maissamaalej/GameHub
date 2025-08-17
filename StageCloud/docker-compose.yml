@@ -1,0 +1,35 @@
+services:
+  backend:
+    build: ./GameShop
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./assets/images:/app/assets/images
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./StageCloud-FRONT
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_API_URL: "http://localhost:8081"
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+  recommendation-service:
+    build:
+      context: ./recommendation-api
+    ports:
+      - "5001:5001"
+    networks:
+      - app-network
+    depends_on:
+      - backend
+networks:
+  app-network:
+    driver: bridge
