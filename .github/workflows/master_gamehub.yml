@@ -62,4 +62,3 @@ jobs:
           app-name: 'GameHub'
           slot-name: 'Production'
           package: '*.jar'
-
