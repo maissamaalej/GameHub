@@ -8,6 +8,8 @@ on:
     types: [opened, synchronize, reopened, closed]
     branches:
       - master
+    paths:
+      - 'StageCloud/stageCloud-front/**'
 
 jobs:
   build_and_deploy_job:
@@ -46,7 +48,7 @@ jobs:
           action: "upload"
           app_location: "StageCloud/stageCloud-front"
           api_location: ""
-          output_location: "StageCloud/stageCloud-front/build"
+          output_location: "build"
 
   close_pull_request_job:
     if: github.event_name == 'pull_request' && github.event.action == 'closed'
