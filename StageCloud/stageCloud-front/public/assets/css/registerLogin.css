@@ -1,0 +1,13 @@
+.custom-tab-login {
+  color: #ff0000 !important; /* Force la couleur rouge pour le texte */
+  background-color: transparent !important; /* Fond transparent */
+}
+
+.custom-tab-login .nav-link {
+  color: #ff0000 !important; /* Assure que le lien reste rouge */
+}
+
+.custom-tab-login .nav-link.active {
+  color: #ff0000 !important; /* Couleur quand l'onglet est actif */
+  background-color: transparent !important; /* Fond transparent quand actif */
+}
