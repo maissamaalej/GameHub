@@ -1,5 +1,5 @@
 import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+
 import { 
   faRss
 } from '@fortawesome/free-solid-svg-icons';
@@ -13,15 +13,7 @@ import {
 } from '@fortawesome/free-brands-svg-icons';
 
 const Footer = () => {
-  const socialIcons = [
-    { name: 'rss', icon: faRss },
-    { name: 'twitch', icon: faTwitch },
-    { name: 'steam', icon: faSteam },
-    { name: 'facebook', icon: faFacebook },
-    { name: 'google-plus', icon: faGooglePlusG },
-    { name: 'twitter', icon: faTwitter },
-    { name: 'pinterest', icon: faPinterest }
-  ];
+ 
 
   return (
     <footer className="nk-footer">
