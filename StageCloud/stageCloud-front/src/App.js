@@ -24,7 +24,7 @@ import OrderDetails from './pages/Dashboard/OrderDetails'
 function App() {
   const location = useLocation();
   
-const hideCartIcon = location.pathname === "/Commande";
+
 
   // 1. Routes statiques à masquer
   const hideHeaderFooterRoutes = [
