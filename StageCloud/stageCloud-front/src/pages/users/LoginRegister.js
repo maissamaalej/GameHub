@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import API_URL from '../../api';
 export default function LoginRegister() {
   const [key, setKey] = useState("login");
-
+    console.log("API_URL =", API_URL);
   // États pour login
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
