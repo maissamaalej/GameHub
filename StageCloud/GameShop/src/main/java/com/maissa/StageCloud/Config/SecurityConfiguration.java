@@ -87,7 +87,8 @@ public class SecurityConfiguration {
         configuration.setAllowedOrigins(List.of(
                 "http://localhost:3000", // pour dev local
                 "https://proud-meadow-057d3e60f.2.azurestaticapps.net" // URL de ton frontend azure déployé
-        ));        configuration.setAllowedMethods(List.of("*"));
+        ));
+        configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
 
