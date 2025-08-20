@@ -29,6 +29,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
 
+        if (request.getMethod().equals("OPTIONS")) {
+            System.out.println("🟠 OPTIONS request. Skip JWT check.");
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         String path = request.getServletPath();
         System.out.println("🟢 JwtAuthenticationFilter - path = " + path);
 
