@@ -17,6 +17,7 @@ import java.util.Base64;
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "https://proud-meadow-057d3e60f.2.azurestaticapps.net", allowCredentials = "true")
 public class AuthenticationController {
 
     private final AuthenticationService authenticationService;
