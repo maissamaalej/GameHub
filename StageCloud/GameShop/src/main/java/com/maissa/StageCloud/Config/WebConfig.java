@@ -23,11 +23,5 @@ public class WebConfig implements WebMvcConfigurer {
 //                .addResourceLocations("file:" + System.getProperty("user.dir") + "/assets/images/");
 //        registry.addResourceHandler("/assets/uploads/**")
 //                .addResourceLocations("file:src/main/resources/public/assets/uploads/");
-
-
-
-
-
     }
-
 }

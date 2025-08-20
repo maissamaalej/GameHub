@@ -35,8 +35,8 @@ export default function LoginRegister() {
         const res = await fetch(`${API_URL}/api/v1/auth/signin`, {
         method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: loginEmail, password: loginPassword }),
-    });
+      body: JSON.stringify({ email: loginEmail, password: loginPassword }), credentials: "include"
+        });
 
     if (!res.ok) {
       const errorText = await res.text();
