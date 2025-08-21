@@ -29,54 +29,46 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {
 
+        // --- CORS headers ---
         response.setHeader("Access-Control-Allow-Origin", "https://proud-meadow-057d3e60f.2.azurestaticapps.net");
         response.setHeader("Access-Control-Allow-Credentials", "true");
         response.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
         response.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
 
-        if (request.getMethod().equals("OPTIONS")) {
-            System.out.println("🟠 OPTIONS request. Skip JWT check.");
-            filterChain.doFilter(request, response);
+        // OPTIONS preflight
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            response.setStatus(HttpServletResponse.SC_OK);
             return;
         }
 
         String path = request.getServletPath();
-        System.out.println("🟢 JwtAuthenticationFilter - path = " + path);
 
+        // Endpoints publics
         if (path.equals("/api/v1/auth/signin") || path.equals("/api/v1/auth/signup")) {
-            System.out.println("🟠 Public endpoint. Skip JWT check.");
             filterChain.doFilter(request, response);
             return;
         }
 
+        // JWT check
         final String authHeader = request.getHeader("Authorization");
-        System.out.println("🟢 Authorization header = " + authHeader);
-
-        if (!StringUtils.hasText(authHeader) || !authHeader.startsWith("Bearer ")) {
-            System.out.println("❌ No Bearer token found in Authorization header.");
-            filterChain.doFilter(request, response);
-            return;
-        }
-
-        final String jwt = authHeader.substring(7);
-        System.out.println("🟢 JWT extrait = " + jwt);
-
-        String userEmail = jwtService.extractUsername(jwt);
-        if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            UserDetails userDetails = userService.UserDetailsService().loadUserByUsername(userEmail);
-
-            if (jwtService.IsTokenValid(jwt, userDetails)) {
-                UsernamePasswordAuthenticationToken authToken =
-                        new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
-                authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                SecurityContextHolder.getContext().setAuthentication(authToken);
-                System.out.println("✅ User authenticated successfully in SecurityContext.");
-            } else {
-                System.out.println("❌ Token is invalid.");
+        if (StringUtils.hasText(authHeader) && authHeader.startsWith("Bearer ")) {
+            String jwt = authHeader.substring(7);
+            try {
+                String userEmail = jwtService.extractUsername(jwt);
+                if (userEmail != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                    UserDetails userDetails = userService.UserDetailsService().loadUserByUsername(userEmail);
+                    if (jwtService.IsTokenValid(jwt, userDetails)) {
+                        UsernamePasswordAuthenticationToken authToken =
+                                new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
+                        authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                        SecurityContextHolder.getContext().setAuthentication(authToken);
+                    }
+                }
+            } catch (Exception ex) {
+                ex.printStackTrace(); // Log complet pour debug
             }
         }
 
         filterChain.doFilter(request, response);
     }
-
 }
